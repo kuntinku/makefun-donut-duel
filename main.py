@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Donut Duel entry: writes one donut recipe to /output/entry.txt.
+
+make.fun bounty: Donut Duel: Recipes Go Head to Head
+(u-rainaaprilia-donut-duel-recipes-go-head-to-head-634fb6f7)
+
+Gate: /output/entry.txt must be UTF-8 text of 1 to 1000 characters,
+not only white space. This recipe is 923 characters.
+"""
+
+import os
+
+ENTRY = """Brown-Butter Maple Ring Donuts (makes 12)
+
+Dough: 500 g bread flour, 60 g caster sugar, 7 g instant yeast, 8 g fine salt, 1 tsp ground cinnamon, 240 ml warm whole milk (40\u00b0C), 1 large egg plus 1 yolk, 50 g soft unsalted butter, 1 tsp vanilla extract.
+
+1. Whisk flour, sugar, yeast, salt and cinnamon. Add milk, egg, yolk and vanilla; knead 8 min until smooth. Knead in the butter, 2 min more, until glossy and elastic.
+2. Cover and rise 60 min in a warm spot until doubled in size.
+3. Roll to 1.5 cm thick. Cut 12 rings with an 8 cm cutter and a 3 cm hole. Rest on a floured tray, covered, 30 min until puffy.
+4. Heat oil to 175\u00b0C. Fry 3 at a time, 60-75 sec per side, until deep golden and springy to the touch. Drain on a rack for 5 min.
+
+Glaze: melt 40 g butter and cook 3 min until nutty brown. Whisk in 120 g icing sugar, 60 ml maple syrup, 1 tbsp milk and a pinch of salt. Dip the warm donuts and leave 10 min to set."""
+
+
+def main() -> None:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(ENTRY)
+    print(f"Wrote {path} ({len(ENTRY)} characters)")
+
+
+if __name__ == "__main__":
+    main()
