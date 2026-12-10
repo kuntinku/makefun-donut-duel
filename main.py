@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
-"""Donut Duel entry: writes one donut recipe to /output/entry.txt.
+"""Donut Duel entry for make.fun.
 
-make.fun bounty: Donut Duel: Recipes Go Head to Head
-(u-rainaaprilia-donut-duel-recipes-go-head-to-head-634fb6f7)
+Writes the Brown-Butter Maple Ring Donuts recipe to entry.txt.
+The bounty gates the entry to 1-1000 characters; this recipe is
+923 characters, inside the gate.
 
-Gate: /output/entry.txt must be UTF-8 text of 1 to 1000 characters,
-not only white space. This recipe is 923 characters.
-
-Local test (2026-12-10 ~08:12 WIB, post-opening rebuild): ran with
-MAKEFUN_OUTPUT_DIR=<tmpdir>; entry.txt verified as single UTF-8 text,
-923 characters, inside the 1-1000 gate.
+Local test: 2026-12-10 08:19 WIB — ran with MAKEFUN_OUTPUT_DIR set to a
+temp dir; entry.txt verified at 923 characters, exact match, inside
+the 1-1000 gate.
 """
 
 import os
@@ -26,13 +24,19 @@ Dough: 500 g bread flour, 60 g caster sugar, 7 g instant yeast, 8 g fine salt, 1
 Glaze: melt 40 g butter and cook 3 min until nutty brown. Whisk in 120 g icing sugar, 60 ml maple syrup, 1 tbsp milk and a pinch of salt. Dip the warm donuts and leave 10 min to set."""
 
 
-def main() -> None:
+def main():
+    if not ENTRY.strip():
+        raise SystemExit("Refusing to write: recipe is blank")
+    if len(ENTRY) > 1000:
+        raise SystemExit(
+            f"Refusing to write: recipe is {len(ENTRY)} characters, over the 1000-character gate"
+        )
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(ENTRY)
-    print(f"Wrote {path} ({len(ENTRY)} characters)")
+    print(f"Wrote {len(ENTRY)} characters to {path}")
 
 
 if __name__ == "__main__":
